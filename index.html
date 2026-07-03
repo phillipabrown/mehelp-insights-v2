@@ -515,6 +515,12 @@
   .locked h3{font-family:var(--font-head);font-weight:800;color:var(--ink);font-size:17px;margin-bottom:6px}
   .locked p{font-size:13.5px;max-width:280px;margin:0 auto;line-height:1.55}
 
+  /* Pillar jump bar */
+  .pillar-nav{position:sticky;top:0;z-index:5;display:flex;gap:8px;overflow-x:auto;padding:10px 4px;margin:-8px -4px 8px;background:rgba(255,255,255,.94);backdrop-filter:blur(5px);border-radius:14px}
+  .pillar-nav .chip{flex:none;font-size:12.5px}
+  /* Crisis always sits above every overlay */
+  #crisis{z-index:200}
+
   /* Pillars */
   .pillar{margin-bottom:14px}
   .pillar-head{display:flex;align-items:center;gap:10px;margin:20px 4px 10px}
@@ -724,30 +730,38 @@
         </div></div>
       </div>
       <div id="insightsOpen">
+        <div class="pillar-nav">
+          <span class="chip" onclick="jumpPillar('ph-sleep')">😴 Sleep</span>
+          <span class="chip" onclick="jumpPillar('ph-movement')">🏃 Movement</span>
+          <span class="chip" onclick="jumpPillar('ph-nourish')">🍽️ Meals</span>
+          <span class="chip" onclick="jumpPillar('ph-connect')">💬 Connection</span>
+          <span class="chip" onclick="jumpPillar('ph-load')">🎒 Load</span>
+          <span class="chip" onclick="jumpPillar('ph-body')">🩺 Body</span>
+        </div>
         <div id="dqMount"></div>
         <div id="snapshotInsMount"></div>
 
-        <div class="pillar-head"><span class="pi">😴</span><div><h2>Sleep</h2><span class="sub">Hours, timing, wakings</span></div></div>
+        <div class="pillar-head" id="ph-sleep"><span class="pi">😴</span><div><h2>Sleep</h2><span class="sub">Hours, timing, wakings</span></div></div>
         <div id="pillar-sleep"></div>
         <div id="sleepMount"></div>
 
-        <div class="pillar-head"><span class="pi">🏃</span><div><h2>Movement</h2><span class="sub">Anything counts</span></div></div>
+        <div class="pillar-head" id="ph-movement"><span class="pi">🏃</span><div><h2>Movement</h2><span class="sub">Anything counts</span></div></div>
         <div id="pillar-movement"></div>
         <div id="experimentMount"></div>
 
-        <div class="pillar-head"><span class="pi">🍽️</span><div><h2>Nourishment</h2><span class="sub">Regularity, never calories</span></div></div>
+        <div class="pillar-head" id="ph-nourish"><span class="pi">🍽️</span><div><h2>Nourishment</h2><span class="sub">Regularity, never calories</span></div></div>
         <div id="pillar-nourish"></div>
 
-        <div class="pillar-head"><span class="pi">💬</span><div><h2>Connection</h2><span class="sub">Meaningful contact</span></div></div>
+        <div class="pillar-head" id="ph-connect"><span class="pi">💬</span><div><h2>Connection</h2><span class="sub">Meaningful contact</span></div></div>
         <div id="pillar-connect"></div>
 
-        <div class="pillar-head"><span class="pi">🎒</span><div><h2>Load</h2><span class="sub">Stress, events, weather</span></div></div>
+        <div class="pillar-head" id="ph-load"><span class="pi">🎒</span><div><h2>Load</h2><span class="sub">Stress, events, weather</span></div></div>
         <div id="pillar-load"></div>
         <div id="weatherMount"></div>
         <div id="lifeMount"></div>
         <div id="helpsMount"></div>
 
-        <div class="pillar-head"><span class="pi">🩺</span><div><h2>Body signals</h2><span class="sub">Conditions, bloods, cycle</span></div></div>
+        <div class="pillar-head" id="ph-body"><span class="pi">🩺</span><div><h2>Body signals</h2><span class="sub">Conditions, bloods, cycle</span></div></div>
         <div id="pillar-body"></div>
         <div id="flareMount"></div>
         <div id="condMount"></div>
@@ -782,8 +796,8 @@
       <div id="closeoutMount"></div>
 
       <div class="card">
-        <h2>Your reports <span class="tag-soft">Care Passport</span></h2>
-        <p class="sub" style="margin-bottom:14px">One living summary, rendered for whoever you choose to share it with. <b>This is your data — there's no automatic sharing, and you review every report before it goes anywhere.</b></p>
+        <h2>Your Care Passport</h2>
+        <p class="sub" style="margin-bottom:14px">One living picture of you, rendered differently for each person you share it with — psychologist, GP, specialist. <b>This is your data: nothing is shared automatically, and you review every report before it goes anywhere.</b></p>
         <div id="passportList"></div>
       </div>
 
@@ -810,11 +824,21 @@
       <div id="collateralCardMount"></div>
 
       <div class="card">
+        <h2>In session right now?</h2>
+        <p class="sub" style="margin-bottom:12px">Session adjustments are set together, in the room — emphasise a topic for the fortnight, add an approved chip, start an experiment. You stay in control of all of it.</p>
+        <button class="btn btn-ghost" onclick="openAdjust()">Open session adjustments</button>
+      </div>
+
+      <div class="card">
         <h2>Privacy &amp; data</h2>
         <div class="res" style="cursor:default"><div class="thumb" style="background:var(--teal-01)">🔒</div><div><b>You own your data</b><span>Export or delete anytime · stored in Australia, voice included</span></div></div>
         <div class="res" style="cursor:default"><div class="thumb" style="background:var(--teal-02)">🎙️</div><div><b>Voice is only an input</b><span>Transcript plus your confirmed answers · never analysed for tone</span></div></div>
         <div class="res" style="cursor:default"><div class="thumb" style="background:var(--teal-03)">🚫</div><div><b>Not a monitoring service</b><span>We never share without you</span></div></div>
-        <div class="res" style="cursor:default"><div class="thumb" style="background:var(--teal-01)">📄</div><div><b>Consent, every time</b><span>Each export names its recipient · a log of every share</span></div></div>
+        <div class="res" onclick="openShareLog()"><div class="thumb" style="background:var(--teal-01)">📜</div><div><b>Sharing log</b><span>Every export, listed — nothing leaves silently</span></div></div>
+        <div class="row" style="margin-top:12px">
+          <button class="btn btn-ghost" onclick="exportAll()">Export everything</button>
+          <button class="btn btn-ghost" onclick="deleteAll(this)">Delete my data</button>
+        </div>
       </div>
 
       <div class="footer-link"><button onclick="openCrisis()">Crisis support &amp; safety info</button></div>
@@ -1080,7 +1104,7 @@ const CONDITION_DEFS={
 
 const PERSONAS={
   fresh:{ key:'fresh', name:'you', ava:'🌱', who:'New client', blurb:'Day 0 · walk through onboarding live',
-    mode:'BASELINE', baselineDay:0, sessionCount:0, episodeClosing:false, checkinsDone:0,
+    mode:'BASELINE', baselineDay:0, sessionCount:0, episodeClosing:false, checkinsDone:0, checkedInToday:false, exports:[],
     style:null, timeOfDay:null, wearable:false, cycleOptIn:false, conditions:[], adjustments:[],
     days:['Mon','Tue','Wed','Thu','Fri','Sat','Sun','Mon','Tue','Wed','Thu','Fri','Sat','Sun'],
     mood:[5,5,6], sleep:[6.5,7,6.8], stress:[5,5,4], moved:[0,1,1],
@@ -1091,7 +1115,8 @@ const PERSONAS={
     voiceQuotes:[], typedQuote:'', showWelcome:true },
 
   emma:{ key:'emma', name:'Mia', ava:'🌾', who:'Mia, 34 · rural', blurb:'Voice-first · wearable · episode close',
-    mode:'COMPANION', baselineDay:14, sessionCount:6, episodeClosing:true, checkinsDone:12,
+    mode:'COMPANION', baselineDay:14, sessionCount:6, episodeClosing:true, checkinsDone:12, checkedInToday:false,
+    exports:[{doc:'Baseline Report', to:'My psychologist', when:'6 weeks ago'}],
     style:'voice', timeOfDay:'Evening', wearable:true, cycleOptIn:false, conditions:[], adjustments:[],
     days:['Mon','Tue','Wed','Thu','Fri','Sat','Sun','Mon','Tue','Wed','Thu','Fri','Sat','Sun'],
     mood:[4,4,5,4,5,6,5, 4,5,5,6,6,7,6],
@@ -1120,7 +1145,8 @@ const PERSONAS={
     showWelcome:false },
 
   dan:{ key:'dan', name:'Dan', ava:'🏙️', who:'Dan, 42 · metro', blurb:'Quiet mode · Monday stress · session-5 GP review',
-    mode:'COMPANION', baselineDay:14, sessionCount:5, episodeClosing:false, checkinsDone:13,
+    mode:'COMPANION', baselineDay:14, sessionCount:5, episodeClosing:false, checkinsDone:13, checkedInToday:false,
+    exports:[{doc:'Baseline Report', to:'My psychologist', when:'2 months ago'}],
     style:'quiet', timeOfDay:'Morning', wearable:false, cycleOptIn:false, conditions:[],
     adjustments:[{type:'emphasis', label:'Stress triggers'}],
     days:['Mon','Tue','Wed','Thu','Fri','Sat','Sun','Mon','Tue','Wed','Thu','Fri','Sat','Sun'],
@@ -1146,7 +1172,8 @@ const PERSONAS={
     showWelcome:false },
 
   priya:{ key:'priya', name:'Priya', ava:'🌺', who:'Priya, 38', blurb:"Hashimoto's + perimenopause · flare overlay · vault",
-    mode:'COMPANION', baselineDay:14, sessionCount:3, episodeClosing:false, checkinsDone:13,
+    mode:'COMPANION', baselineDay:14, sessionCount:3, episodeClosing:false, checkinsDone:13, checkedInToday:false,
+    exports:[{doc:'Psychologist report', to:'My endocrinologist', when:'Last week'}],
     style:'mixed', timeOfDay:'Evening', wearable:false, cycleOptIn:true,
     conditions:['hashimotos','perimenopause'], adjustments:[],
     days:['Mon','Tue','Wed','Thu','Fri','Sat','Sun','Mon','Tue','Wed','Thu','Fri','Sat','Sun'],
@@ -1270,7 +1297,10 @@ function renderHomeDynamic(){
   const m=document.getElementById('homeDynamic'); let h='';
   const day=P.baselineDay;
   if(P.mode==='BASELINE'){
-    if(day>=1) h+=`<div class="card"><h2>Today</h2>
+    if(day>=1&&P.checkedInToday) h+=`<div class="card" style="border-color:var(--teal-03);background:#f4fbfa"><h2>Today <span class="tag-soft">done 🌿</span></h2>
+      <p class="sub" style="margin-bottom:12px">Checked in — thank you for showing up for yourself today. That’s everything the day asks of you.</p>
+      <button class="btn btn-ghost" onclick="openCheckin()">Add to today’s check-in</button></div>`;
+    else if(day>=1) h+=`<div class="card"><h2>Today</h2>
       <p class="sub" style="margin-bottom:12px">${P.style==='voice'?'Your check-in style is voice — talk for about 90 seconds and the app does the writing.':P.style==='quiet'?'Quiet mode — one smooth card, under a minute.':'A few taps, plus a voice note if there’s something to say.'}${P.wearable?' Your wearable has already filled in sleep and movement, so it’s even quicker.':''}</p>
       <button class="btn btn-primary" onclick="openCheckin()">Start today’s check-in</button></div>`;
     if(day>=7&&day<13) h+=`<div class="card" style="border-color:var(--teal-03)"><h2>First patterns <span class="tag-soft">new</span></h2>
@@ -1284,7 +1314,7 @@ function renderHomeDynamic(){
         <p class="sub" style="margin-bottom:12px">Note any ongoing conditions, keep records in your vault, or take a one-tap letter to your GP for baseline bloods — the physical factors that often hide behind low mood.</p>
         <div class="row">
           <button class="btn btn-ghost" onclick="openConditions()">Conditions</button>
-          <button class="btn btn-ghost" onclick="openGPBloodLetter()">GP letter</button>
+          <button class="btn btn-ghost" onclick="openGPBloodLetter()">Blood test request</button>
           <button class="btn btn-ghost" onclick="openVault()">Vault</button>
         </div></div>`;
     }
@@ -1293,12 +1323,17 @@ function renderHomeDynamic(){
       <button class="btn btn-primary" onclick="openReport('baseline')">Review my Baseline Report</button></div>`;
   }
   if(P.mode==='COMPANION'){
+    if(P.checkedInToday) h+=`<div class="card" style="border-color:var(--teal-03);background:#f4fbfa"><h2>Today <span class="tag-soft">done 🌿</span></h2>
+      <p class="sub">Checked in — thank you for showing up for yourself today.</p></div>`;
     if(P.adjustments.length) h+=`<div class="card" style="border-color:var(--teal-03)"><h2>This fortnight’s focus <span class="tag-soft">set in session</span></h2>
       <p class="sub">You and your psychologist chose to keep an eye on <b>${P.adjustments[0].label.toLowerCase()}</b>. Your check-ins carry a small “Tracking focus” tag until your next session.</p>
       <button class="btn btn-ghost" style="margin-top:12px" onclick="openAdjust()">View or change adjustments</button></div>`;
     h+=`<div class="card"><h2>Before your next session <span class="tag-soft">in 2 days</span></h2>
       <p class="sub" style="margin-bottom:12px">A short snapshot of what’s changed since last time, plus space for what you want from the session.</p>
       <button class="btn btn-teal" onclick="openPresession()">Open my pre-session snapshot</button></div>`;
+    h+=`<div class="card"><h2>Wellbeing check <span class="tag-soft">K10 · fortnightly</span></h2>
+      <p class="sub" style="margin-bottom:12px">Your fortnightly two-minute check is due about now. It anchors your daily logs to a recognised measure across the whole episode.</p>
+      <button class="btn btn-teal" onclick="openK10()">Take the wellbeing check</button></div>`;
     if(P.sessionCount>=5&&!P.episodeClosing) h+=`<div class="card"><h2>Your Medicare plan review <span class="tag-soft">session ${P.sessionCount}</span></h2>
       <p class="sub" style="margin-bottom:12px">Around now, your GP reviews your Mental Health Treatment Plan. A ready-made summary — your K10 trend, functioning and goals — makes that conversation easy.</p>
       <button class="btn btn-teal" onclick="openReport('mhtp')">Prepare my GP review summary</button></div>`;
@@ -1654,6 +1689,7 @@ function mixedVoice(){
 function finishCheckin(){
   const s=document.getElementById('sheet');
   const low=ci.mood!==null&&ci.mood<=2;
+  P.checkedInToday=true;
   P.checkinsDone=Math.min(P.checkinsDone+1,(P.mode==='BASELINE'?Math.max(P.baselineDay,1):14));
   s.innerHTML=`<div class="grab"></div><div class="done-screen"><div class="big">🌿</div><h3>Check-in saved</h3>
     <p>Thank you for showing up for yourself today. Come back whenever it helps — the picture builds either way.</p>
@@ -1669,6 +1705,7 @@ function insightHTML(o){
   return `<div class="insight ${o.cls||''}"><div class="dot">${o.icon}</div><div><p><b>${o.title}.</b> ${o.text}</p><div class="meta"><span class="conf ${o.conf.c}">${o.conf.l}</span></div></div></div>`;
 }
 const PILLAR_MAP={'Short sleep, higher stress':'sleep','Sleep today, mood tomorrow':'sleep','Movement and your mood':'movement','A possible Monday dip':'load','Against your own baseline':'load'};
+function jumpPillar(id){ const el=document.getElementById(id); if(el) el.scrollIntoView({behavior:'smooth',block:'start'}); }
 
 function computeNourishInsight(){
   const hard=[]; mood.forEach((m,i)=>{ if(m<=4) hard.push(i); });
@@ -1972,7 +2009,7 @@ function workcoverSections(){
 const REPORT_DEFS={
   baseline:{ title:'Baseline Report', icon:'📄', recipient:'My psychologist', tags:['Facts only','Six pillars'], sub:'Fourteen days, one picture', build:baselineSections },
   psych:{ title:'Psychologist report', icon:'🧠', recipient:'My psychologist', tags:['Facts only','Full picture'], sub:'Everything, organised for session work', build:psychSections },
-  gp:{ title:'GP letter', icon:'🩺', recipient:'My GP', tags:['Facts only'], sub:'Bloods, sleep, energy and functioning flags', build:gpSections },
+  gp:{ title:'Letter for my GP', icon:'🩺', recipient:'My GP', tags:['Facts only'], sub:'Bloods, sleep, energy and functioning flags', build:gpSections },
   mhtp:{ title:'GP plan review summary', icon:'📋', recipient:'My GP', tags:['Better Access review'], sub:'For your Mental Health Treatment Plan review', build:mhtpSections },
   dietitian:{ title:'Dietitian summary', icon:'🥗', recipient:'My dietitian', tags:['Post-pilot template'], sub:'Nourishment regularity and energy — never calories', build:dietitianSections, badge:true },
   workcover:{ title:'WorkCover functional capacity', icon:'💼', recipient:'My case manager', tags:['Post-pilot template'], sub:'Functioning over time, return-to-work framing', build:workcoverSections, badge:true }
@@ -2017,14 +2054,42 @@ function renderDoc(){
       <button class="btn btn-primary" style="margin-top:14px" onclick="window.print()">⬇ Download or print PDF</button>
       <p class="sub" style="text-align:center;margin-top:8px">Choose “Save as PDF” in the print dialog. Logged to your private sharing history.</p>
       <button class="btn btn-ghost" style="margin-top:10px" onclick="closeDoc()">Done</button>`;
+    if(!P.exports.some(e=>e.doc===def.title&&e.when==='Today')) P.exports.unshift({doc:def.title, to:docState.recipient, when:'Today'});
     toast('Export logged — '+def.title+' for '+docState.recipient);
   }
+}
+
+/* ---------------- Sharing log, export-all, delete-all ---------------- */
+function openShareLog(){
+  document.getElementById('docMeta').innerHTML=`<span class="rd-tag">Privacy</span><span class="rd-tag alt">Only you see this</span>`;
+  document.getElementById('docTitle').textContent='Your sharing log';
+  document.getElementById('docSub').textContent='Every export, every recipient — nothing leaves silently';
+  const items=(P.exports&&P.exports.length)
+    ? P.exports.map(e=>`<div class="vitem"><div class="vi">📤</div><div><b>${e.doc}</b><span>To ${e.to.toLowerCase().startsWith('my ')?e.to.toLowerCase():e.to} · ${e.when}</span></div></div>`).join('')
+    : '<p class="sub" style="margin-bottom:12px">Nothing shared yet. When you export a report, it appears here.</p>';
+  document.getElementById('docBody').innerHTML=`
+    <div class="note-box"><b>The rule.</b> Nothing is ever shared automatically. Every entry here exists because you reviewed the document, named the recipient, and consented — that one time, for that one share.</div>
+    ${items}
+    <p class="disc">This log is visible only to you. Future shares can be declined at any time.</p>
+    <button class="btn btn-ghost" style="margin-top:10px" onclick="closeDoc()">Done</button>`;
+  const d=document.getElementById('docView'); d.classList.add('active'); d.scrollTop=0;
+}
+function exportAll(){ toast('Preparing your full archive — every entry, note, recording and document. Simulated in this prototype.'); }
+let delArmed=false, delTimer=null;
+function deleteAll(btn){
+  if(!delArmed){
+    delArmed=true; btn.textContent='Tap again to confirm';
+    clearTimeout(delTimer); delTimer=setTimeout(()=>{ delArmed=false; btn.textContent='Delete my data'; },4000);
+    return;
+  }
+  clearTimeout(delTimer); delArmed=false; btn.textContent='Delete my data';
+  toast('In the real app this erases everything, permanently, with nothing held back. Simulated in this prototype.');
 }
 
 /* ---------------- GP blood-panel request letter (one tap, days 8–12+) ---------------- */
 function openGPBloodLetter(){
   document.getElementById('docMeta').innerHTML=`<span class="rd-tag">GP letter</span><span class="rd-tag alt">Medicare-rebatable via your GP</span>`;
-  document.getElementById('docTitle').textContent='Blood-panel request letter';
+  document.getElementById('docTitle').textContent='Blood test request letter';
   document.getElementById('docSub').textContent='Take this to your GP — it starts the conversation';
   document.getElementById('docBody').innerHTML=`
     <div class="note-box"><b>Why these tests.</b> Low vitamin D, B12, folate, iron or an out-of-balance thyroid can each look like low mood or anxiety. One standard panel rules them in or out — and your GP may add more at their discretion.</div>
@@ -2096,7 +2161,7 @@ function renderMe(){
     return `<div class="res" ${r.ok?`onclick="openReport('${r.key}')"`:'style="opacity:.45;cursor:default"'}>
       <div class="thumb" style="background:var(--teal-0${1+(rows.indexOf(r)%3)})">${d.icon}</div>
       <div><b>${d.title}</b><span>${r.note}</span></div>${d.badge?'<span class="badge-pp" style="margin-left:auto">Post-pilot</span>':''}</div>`;
-  }).join('')+`<div class="res" onclick="openGPBloodLetter()"><div class="thumb" style="background:var(--teal-02)">🩸</div><div><b>GP blood-panel request</b><span>One tap · take it to your GP</span></div></div>`;
+  }).join('')+`<div class="res" onclick="openGPBloodLetter()"><div class="thumb" style="background:var(--teal-02)">🩸</div><div><b>Blood test request letter</b><span>One tap · take it to your GP for baseline bloods</span></div></div>`;
 
   /* Self-contract card */
   document.getElementById('contractCardMount').innerHTML=`<div class="card">
@@ -2927,6 +2992,58 @@ function dbgFireContract(){
   state.firedRule=true; closeDebug(); go('home'); toast('Self-contract prompt fired — as the client wrote it');
 }
 function dbgFireSeason(){ state.firedSeason=true; closeDebug(); go('home'); toast('Seasonal prompt fired — opt-in memory with its reason attached'); }
+
+/* ============================================================
+   NAV LAYER — overlay stack, breadcrumbs, origin-aware Back.
+   Wraps every overlay open/close so Back always says where it
+   leads, deeper overlays stack above shallower ones, and the
+   crisis screen (z-index 200) stays above everything.
+   ============================================================ */
+const OV_LABELS={resDetail:'Library', k10:'Wellbeing check', clinician:'Clinician summary', srs:'Session feedback',
+  health:'Health layer', cycle:'Cycle & mood', lifeAdd:'Life event', conditions:'Conditions', docView:'Documents',
+  vault:'Vault', contract:'My plan', adjust:'Session adjustments', capsule:'Time capsule', collateral:'Supporter view'};
+let ovStack=[];
+function activeTabLabel(){
+  const s=document.querySelector('main .screen.active');
+  return {home:'Home',insights:'Insights',library:'Library',me:'Me'}[s?s.id:'home']||'Home';
+}
+function ovOpened(id){
+  const el=document.getElementById(id); if(!el) return;
+  const origin=ovStack.length?OV_LABELS[ovStack[ovStack.length-1]]:activeTabLabel();
+  if(ovStack[ovStack.length-1]!==id) ovStack.push(id);
+  el.style.zIndex=66+ovStack.length;
+  const back=el.querySelector('.rd-back'); if(back) back.textContent='‹ Back to '+origin;
+  const meta=el.querySelector('.rd-meta');
+  if(meta){
+    const old=meta.querySelector('.crumbtag'); if(old) old.remove();
+    const tag=document.createElement('span'); tag.className='rd-tag alt crumbtag';
+    tag.textContent=activeTabLabel()+' › '+(OV_LABELS[id]||'here');
+    meta.appendChild(tag);
+  }
+}
+function ovClosed(id){ const i=ovStack.lastIndexOf(id); if(i>=0) ovStack.splice(i,1); }
+[['openRes','resDetail'],['openK10','k10'],['openClinician','clinician'],['openSRS','srs'],['openHealth','health'],
+ ['openCycle','cycle'],['openLifeAdd','lifeAdd'],['openConditions','conditions'],['openReport','docView'],
+ ['openGPBloodLetter','docView'],['openPresession','docView'],['openShareLog','docView'],['openVault','vault'],
+ ['openContract','contract'],['openAdjust','adjust'],['openCapsule','capsule'],['openCollateral','collateral']
+].forEach(([fn,id])=>{
+  const orig=window[fn]; if(!orig) return;
+  window[fn]=function(...a){ const r=orig.apply(this,a); ovOpened(id); return r; };
+});
+[['closeRes','resDetail'],['closeK10','k10'],['closeClinician','clinician'],['closeSRS','srs'],['closeHealth','health'],
+ ['closeCycle','cycle'],['closeLifeAdd','lifeAdd'],['closeConditions','conditions'],['closeDoc','docView'],
+ ['closeVault','vault'],['closeContract','contract'],['closeAdjust','adjust'],['closeCapsule','capsule'],['closeCollateral','collateral']
+].forEach(([fn,id])=>{
+  const orig=window[fn]; if(!orig) return;
+  window[fn]=function(...a){ const r=orig.apply(this,a); ovClosed(id); return r; };
+});
+const _loadPersonaCore=loadPersona;
+loadPersona=function(k){
+  Object.keys(OV_LABELS).forEach(id=>{ const el=document.getElementById(id); if(el) el.classList.remove('active'); });
+  document.getElementById('checkin').classList.remove('active');
+  ovStack=[];
+  return _loadPersonaCore(k);
+};
 
 /* ---------------- Boot ---------------- */
 loadPersona('fresh');
