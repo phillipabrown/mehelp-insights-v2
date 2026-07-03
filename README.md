@@ -4,7 +4,7 @@ Clickable prototype of the MeHelp Insights companion app (v2 build): three-mode 
 
 **Try it:** https://phillipabrown.github.io/mehelp-insights-v2/
 
-Demo tip: triple-tap the MeHelp logo to open the demo panel — four personas, mode and day controls.
+Access: the demo opens with an access code — ask Phillipa. Demo tip: triple-tap the MeHelp logo to open the demo panel — four personas, mode and day controls.
 
 Single self-contained HTML file, no build step. All data is simulated. Not a medical device; not a crisis or monitoring service.
 

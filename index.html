@@ -632,6 +632,17 @@
   .supp-strip{border:1.5px dashed #c4ccd0;border-radius:14px;padding:14px;background:#fbfcfc;margin-top:12px}
   .supp-strip .ss-tag{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:#7d949a;margin-bottom:8px;display:block}
 
+  /* Access gate (shared-link passcode; bypassed on localhost) */
+  #gate{position:absolute;inset:0;background:linear-gradient(160deg,var(--teal-01),var(--teal-02) 55%,var(--teal-03));z-index:300;color:#fff;display:flex;flex-direction:column;justify-content:center;padding:32px 26px;overflow:hidden}
+  #gate .logo-lg{width:72px;height:72px;background:#fff;border-radius:52% 52% 52% 12px;box-shadow:0 8px 22px rgba(0,0,0,.14);display:flex;align-items:center;justify-content:center}
+  #gate .eyebrow{font-size:12px;letter-spacing:1.4px;text-transform:uppercase;font-weight:600;opacity:.85}
+  #gate h1{font-size:30px;line-height:1.18;margin-top:10px;font-family:var(--font-head);font-weight:800;letter-spacing:-0.01em}
+  #gate .lead{font-size:14.5px;line-height:1.6;opacity:.94;margin-top:12px}
+  #gate input{width:100%;margin-top:22px;border:none;border-radius:100px;padding:16px 20px;font-family:var(--font-body);font-size:16px;color:var(--ink);text-align:center;letter-spacing:.12em}
+  #gate .gmsg{font-size:13px;min-height:20px;margin-top:10px;text-align:center;opacity:.95}
+  #gate .btn{margin-top:12px}
+  #gate .note{font-size:12px;opacity:.85;text-align:center;margin-top:16px}
+
   /* Print — V2 overrides: print whatever document is open in #docView */
   @media print{
     #home,#insights,#library,#me,.pillar{display:none!important}
@@ -645,6 +656,18 @@
 </head>
 <body>
 <div class="device">
+
+  <!-- ============ ACCESS GATE (shared-link passcode) ============ -->
+  <section id="gate">
+    <div class="logo-lg" style="margin:0 0 18px"><span class="mark lg"><i class="i1"></i><i class="i2"></i></span></div>
+    <p class="eyebrow">MeHelp Insights · private prototype</p>
+    <h1>This demo is <span class="u">invite</span> only.</h1>
+    <p class="lead">Enter the access code you were given and you’re in. Everything inside is a prototype with simulated data — no real client information anywhere.</p>
+    <input id="gateCode" type="text" placeholder="Access code" autocomplete="off" onkeydown="if(event.key==='Enter')gateTry()">
+    <p class="gmsg" id="gateMsg"></p>
+    <button class="btn btn-primary" onclick="gateTry()">Open the demo</button>
+    <p class="note">No code? Ask the person who sent you this link.</p>
+  </section>
 
   <!-- ============ WELCOME ============ -->
   <section id="welcome">
@@ -3044,6 +3067,26 @@ loadPersona=function(k){
   ovStack=[];
   return _loadPersonaCore(k);
 };
+
+/* ============================================================
+   ACCESS GATE — a light passcode for the shared link.
+   Not encryption: it keeps casual visitors out, nothing more.
+   Bypassed on localhost so local previews open straight in.
+   ============================================================ */
+const GATE_CODE='mehelp2026';
+function gateUnlocked(){
+  return ['localhost','127.0.0.1',''].includes(location.hostname) || sessionStorage.getItem('mi2-gate')==='1';
+}
+function gateTry(){
+  const v=(document.getElementById('gateCode').value||'').trim().toLowerCase();
+  if(v===GATE_CODE){
+    try{ sessionStorage.setItem('mi2-gate','1'); }catch(e){}
+    document.getElementById('gate').style.display='none';
+  } else {
+    document.getElementById('gateMsg').textContent='That code doesn’t match — check for typos, or ask for the current one.';
+  }
+}
+if(gateUnlocked()) document.getElementById('gate').style.display='none';
 
 /* ---------------- Boot ---------------- */
 loadPersona('fresh');
